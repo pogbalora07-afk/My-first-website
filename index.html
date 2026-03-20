@@ -46,11 +46,25 @@
 </head>
 <body>
     <div class="card">
-        <h1>Привет, мир! 👋</h1>
-        <p>Это мой первый сайт, написанный в VS Code.</p>
-        <div class="badge" onclick="handleClick()">Нажми на меня!</div>
-    </div>
+    <h1>Привет, мир! 👋</h1>
+    <p id="описание">Загрузка...</p>
+    <div id="навыки"></div>
+    <div class="badge" onclick="handleClick()">Нажми на меня!</div>
 <script>
+    fetch('data.json')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('описание').textContent = data.описание
+
+            const навыкиDiv = document.getElementById('навыки')
+            data.навыки.forEach(навык => {
+                const span = document.createElement('span')
+                span.className = 'badge'
+                span.textContent = навык
+                навыкиDiv.appendChild(span)
+            })
+        })
+
     function handleClick() {
         alert("Привет! Это мой первый JavaScript! 🎉")
     }
